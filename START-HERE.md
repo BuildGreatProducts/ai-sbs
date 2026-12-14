@@ -1,6 +1,6 @@
 # Start here
 
-The AI Solo Business System turns your skill into a product you can scale, in nine steps. Each step is a conversation with your AI agent, and each writes one document to the `docs/` folder in your product's folder.
+The AI Solo Business System turns your skill into a solo AI business in nine steps: a product you run on your own, with your AI agent doing the work of a team. Each step is a conversation with your AI agent, and each writes one document to the `docs/` folder in your product's folder.
 
 ## Set up (once, a few minutes)
 

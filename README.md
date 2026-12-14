@@ -1,10 +1,10 @@
 # AI Solo Business System
 
-**Turn your skill into a product you can scale — with an AI agent doing the heavy lifting.**
+**Turn your skill into a solo AI business: one person, one product, and AI agents doing the work of a team.**
 
 > **Want 1-1 support?** Join the **Product Studio** for 1-1 support through the system: **[go.buildgreatproducts.com](https://go.buildgreatproducts.com)**
 
-You already have something people pay for, or would: a profession, a service you sell, deep know-how, a craft. The AI Solo Business System takes that skill through nine steps to a live product and its first customers. Each step is one skill your agent runs with you, and each writes one document to your product folder's `docs/`. You can stop after any step and say **"continue"** next time.
+You already have something people pay for, or would: a profession, a service you sell, deep know-how, a craft. The AI Solo Business System takes that skill through nine steps to a live product and its first customers. You stay the only person in the business: your AI agent does the research, design, build, security check and launch work a team would otherwise do. Each step is one skill your agent runs with you, and each writes one document to your product folder's `docs/`. You can stop after any step and say **"continue"** next time.
 
 | # | Step | What you get | Document |
 |---|---|---|---|
