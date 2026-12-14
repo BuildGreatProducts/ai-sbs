@@ -7,7 +7,11 @@
 
 Each step's document opens with a `Status:` line (Draft, Done or Extracted). A step is done when
 its document says Done. An existing product's path in docs/0-PATH.md, when present, sets the order.
+
+The content factory (step 9) runs weekly: once it is set up, a folder per ISO week in docs/content/
+(2027-W03) shows whether this week's content has been started.
 """
+import datetime
 import json
 import os
 import re
@@ -31,17 +35,31 @@ STEPS = [
      "check the build for security problems before anyone else uses it"),
     (8, "go-live", "8-GO-LIVE.md", "Go live",
      "get it live, one step at a time, ending with a test as a real customer"),
-    (9, "go-to-market", "9-GO-TO-MARKET.md", "Go to market",
+    (9, "content-factory", "9-CONTENT-FACTORY.md", "Content factory",
+     "set up a weekly content rhythm, with one long video or article turned into short videos, posts and carousels"),
+    (10, "go-to-market", "10-GO-TO-MARKET.md", "Go to market",
      "pick your channels and work through a list of actions to get your first customers"),
 ]
 BY_SKILL = {s[1]: s for s in STEPS}
+# A document's name from before a step was renumbered: still read, and `start` renames it.
+OLD_NAMES = {"10-GO-TO-MARKET.md": "9-GO-TO-MARKET.md"}
+WEEK_RE = re.compile(r"^(\d{4})-W(\d{2})$")
 STATUS_RE = re.compile(r"^Status:\s*(\w+)", re.M)
 
 
+def doc_file(docs, name):
+    """The document's file name as it exists in docs/ (its current or its old name), or None."""
+    for n in (name, OLD_NAMES.get(name)):
+        if n and os.path.isfile(os.path.join(docs, n)):
+            return n
+    return None
+
+
 def doc_status(docs, name):
-    path = os.path.join(docs, name)
-    if not os.path.isfile(path):
+    found = doc_file(docs, name)
+    if not found:
         return None
+    path = os.path.join(docs, found)
     text = open(path, encoding="utf-8", errors="replace").read()
     # 4-DESIGN.md follows Google's DESIGN.md format: YAML tokens first, then the header.
     fm = re.match(r"\A---\n.*?\n---\n", text, re.S)
@@ -81,12 +99,18 @@ def read_path(docs):
         text = m.group(2).strip()
         skill = None
         low = text.lower()
+        head = low.split(" — ")[0]
         if "product audit" in low or "product-audit" in low:
             skill = "product-audit"
         else:
-            for s in STEPS:
-                if low.startswith(f"{s[0]}.") or s[3].lower() in low.split(" — ")[0] or s[1] in low:
-                    skill = s[1]
+            # The step's name wins over its number: a path written when go to market was step 9
+            # still says "9. Go to market".
+            matchers = (lambda s: s[3].lower() in head,
+                        lambda s: low.startswith(f"{s[0]}."),
+                        lambda s: s[1] in low)
+            for match in matchers:
+                skill = next((s[1] for s in STEPS if match(s)), None)
+                if skill:
                     break
         items.append((m.group(1) != " ", skill, text))
     return items
@@ -100,6 +124,18 @@ def is_legacy(docs, statuses):
     if any(statuses.values()) or os.path.isfile(os.path.join(docs, "0-PATH.md")):
         return False
     return any(os.path.isfile(os.path.join(docs, f)) for f in LEGACY_DOCS)
+
+
+def content_week(docs, statuses, today=None):
+    """This week's content, once the content factory is set up: None before that."""
+    if statuses.get("content-factory") != "Done":
+        return None
+    year, week, _ = (today or datetime.date.today()).isocalendar()
+    this = f"{year}-W{week:02d}"
+    folder = os.path.join(docs, "content")
+    weeks = sorted(d for d in (os.listdir(folder) if os.path.isdir(folder) else [])
+                   if WEEK_RE.match(d) and os.path.isdir(os.path.join(folder, d)))
+    return {"this_week": this, "started": this in weeks, "last": weeks[-1] if weeks else None}
 
 
 def state(repo):
@@ -139,13 +175,16 @@ def state(repo):
                 break
     if is_legacy(docs, statuses):
         return {"started": True, "mode": "legacy", "steps": [], "audit": "Not run",
-                "next": "upgrade", "building": None, "all_done": False}
+                "next": "upgrade", "building": None, "all_done": False, "rename": [], "content": None}
     started = any(statuses.values()) or path is not None
     return {
         "started": started,
         "mode": mode,
-        "steps": [{"step": s[0], "skill": s[1], "doc": f"docs/{s[2]}", "name": s[3],
+        "steps": [{"step": s[0], "skill": s[1], "doc": f"docs/{doc_file(docs, s[2]) or s[2]}", "name": s[3],
                    "status": statuses[s[1]] or "Not started"} for s in STEPS],
+        "rename": [{"from": f"docs/{old}", "to": f"docs/{new}"} for new, old in OLD_NAMES.items()
+                   if os.path.isfile(os.path.join(docs, old)) and not os.path.isfile(os.path.join(docs, new))],
+        "content": content_week(docs, statuses),
         "audit": "Done" if audit_done else "Not run",
         "next": nxt,
         "done": [s[3] for s in STEPS if done(s[1]) or (path is not None and any(
@@ -158,18 +197,22 @@ def state(repo):
 def summary(st):
     if st["mode"] == "legacy":
         return ("This folder holds your ProductOS 2.0 work. Say \"continue\" and your agent will carry it "
-                "into the AI Solo Business System's nine steps — nothing is lost, and you pick up where you were.")
+                "into the AI Solo Business System's ten steps — nothing is lost, and you pick up where you were.")
     if not st["started"]:
         return ("Nothing started yet. Say \"continue\" and your agent will ask one question — "
                 "find an idea, start from an idea you have, or start from something you've already built — "
                 "and take you from there.")
     done = st["done"]
-    line = f"{len(done)} of 9 steps done" + (f" (last: {done[-1]})" if done else "")
+    line = f"{len(done)} of {len(STEPS)} steps done" + (f" (last: {done[-1]})" if done else "")
     if st["mode"] == "path":
         line += ", following your product's path"
+    content = st.get("content")
+    weekly = ""
+    if content and not content["started"]:
+        weekly = " This week's content isn't started yet: say \"this week's content\" to run it."
     if st["all_done"]:
         return (line + ". Every step is done — say \"continue\" to run your next round of growth "
-                "actions, or ask for a product audit of what's live.")
+                "actions, or ask for a product audit of what's live." + weekly)
     nxt = st["next"]
     if nxt == "product-audit":
         what = "review every screen of your product for UX, conversion and retention problems, laid out on a canvas"
@@ -180,11 +223,11 @@ def summary(st):
         if nxt == "build-plan" and st["building"]:
             b = st["building"]
             return (f"{line}. You're building: {b['ticked']} of {b['total']} build tasks done. "
-                    "Say \"continue\" to carry on with the next one; you can stop after any phase.")
+                    "Say \"continue\" to carry on with the next one; you can stop after any phase." + weekly)
         status = next(x["status"] for x in st["steps"] if x["skill"] == nxt)
         if status in ("Draft", "Extracted"):
             what = "carry on with it — " + what if status == "Draft" else "review the draft you already have, then " + what
-    return f"{line}. Next up, {name}: {what}. Say \"continue\" to start; you can stop after any step."
+    return f"{line}. Next up, {name}: {what}. Say \"continue\" to start; you can stop after any step." + weekly
 
 
 def is_member_project(repo):
@@ -193,7 +236,7 @@ def is_member_project(repo):
         return True
     if any(os.path.isfile(os.path.join(docs, f)) for f in LEGACY_DOCS):
         return True
-    if any(os.path.isfile(os.path.join(docs, s[2])) for s in STEPS):
+    if any(doc_file(docs, s[2]) for s in STEPS):
         return True
     for f in ("CLAUDE.md", "AGENTS.md"):
         p = os.path.join(repo, f)

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Carousel</title>
+<!--
+  Carousel slides, 1080 x 1350 (4:5). One <section class="slide KIND"> per slide.
+  Kinds: cover, point, list, quote, number, close.
+  1. Set the variables below from the design system (docs/4-DESIGN.md).
+  2. Replace the example slides with the week's slides.
+  3. Render with scripts/carousel.py, or open in a browser and print to PDF.
+  If the fonts are web fonts, add their <link> or @font-face above the <style> block.
+-->
+<style>
+  :root {
+    --bg: #101418;          /* slide background */
+    --fg: #f4f1ea;          /* main text */
+    --muted: #9aa3ad;       /* secondary text, footer */
+    --accent: #ffb347;      /* numbers, highlights, rules */
+    --on-accent: #101418;   /* text on an accent background */
+    --font-head: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --radius: 24px;
+    --pad: 96px;            /* safe margin on every side */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #777; }
+  body { font-family: var(--font-body); color: var(--fg); }
+
+  .slide {
+    position: relative;
+    width: 1080px; height: 1350px;
+    margin: 40px auto;
+    padding: var(--pad) var(--pad) calc(var(--pad) + 64px);
+    background: var(--bg);
+    display: flex; flex-direction: column; justify-content: center; gap: 40px;
+    overflow: hidden;
+  }
+  .slide h1, .slide h2 { font-family: var(--font-head); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+  .slide h1 { font-size: 104px; }
+  .slide h2 { font-size: 76px; }
+  .slide p, .slide li { font-size: 44px; line-height: 1.32; text-wrap: pretty; }
+  .slide .kicker { font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  .slide .soft { color: var(--muted); }
+  .slide mark { background: none; color: var(--accent); }
+
+  /* Footer: handle on the left, slide count on the right. */
+  .slide::before, .slide::after {
+    position: absolute; bottom: var(--pad); font-size: 28px; color: var(--muted);
+  }
+  .slide::before { content: attr(data-handle); left: var(--pad); }
+  .slide::after  { content: attr(data-n) " / " attr(data-total); right: var(--pad); }
+
+  .cover { justify-content: flex-end; }
+  .cover h1 { font-size: 120px; }
+
+  .point .n {
+    font-family: var(--font-head); font-size: 44px; font-weight: 700;
+    width: 96px; height: 96px; border-radius: 50%;
+    background: var(--accent); color: var(--on-accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .list ol, .list ul { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+  .list li { padding-left: 64px; position: relative; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); }
+
+  .quote blockquote { font-family: var(--font-head); font-size: 80px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  .quote blockquote::before { content: "\201C"; display: block; color: var(--accent); font-size: 200px; line-height: 0.6; margin-bottom: 24px; }
+
+  .number .big { font-family: var(--font-head); font-size: 300px; font-weight: 700; line-height: 0.9; color: var(--accent); letter-spacing: -0.04em; }
+
+  .close { background: var(--accent); color: var(--on-accent); }
+  .close .kicker, .close .soft, .close mark { color: var(--on-accent); opacity: 0.75; }
+  .close::before, .close::after { color: var(--on-accent); opacity: 0.75; }
+  .close .cta { font-size: 40px; font-weight: 600; padding: 28px 40px; border: 4px solid var(--on-accent); border-radius: var(--radius); align-self: flex-start; }
+
+  /* One slide at a time (?slide=N), for the image render. */
+  body.single { background: var(--bg); }
+  body.single .slide { display: none; margin: 0; }
+  body.single .slide.on { display: flex; }
+
+  /* One slide a page, for the PDF. */
+  @page { size: 1080px 1350px; margin: 0; }
+  @media print {
+    html, body { background: none; }
+    .slide { margin: 0; break-after: page; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .slide:last-of-type { break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<section class="slide cover">
+  <p class="kicker">For tradespeople who quote by hand</p>
+  <h1>Five lines that win the job before the price does</h1>
+  <p class="soft">Swipe for the five.</p>
+</section>
+
+<section class="slide point">
+  <div class="n">1</div>
+  <h2>Send it the same day</h2>
+  <p>The first quote in is the one every later quote gets compared with.</p>
+</section>
+
+<section class="slide list">
+  <h2>What to put on page one</h2>
+  <ul>
+    <li>The total, with what it covers</li>
+    <li>The start date you can keep</li>
+    <li>One line on what happens next</li>
+  </ul>
+</section>
+
+<section class="slide number">
+  <p class="kicker">From my own jobs last year</p>
+  <div class="big">7 in 10</div>
+  <p>of the quotes I sent the same day turned into work.</p>
+</section>
+
+<section class="slide quote">
+  <blockquote>A price is a number. A quote is a promise.</blockquote>
+</section>
+
+<section class="slide close">
+  <p class="kicker">Made by</p>
+  <h2>Your name, your product</h2>
+  <p>The full walkthrough is on my channel.</p>
+  <p class="cta">Send this to someone who quotes on Sunday nights</p>
+</section>
+
+<script>
+  // Fill in the footer and, with ?slide=N, show only that slide.
+  (function () {
+    var HANDLE = "@yourhandle";   // set to the member's handle, or "" for none
+    var slides = document.querySelectorAll(".slide");
+    slides.forEach(function (s, i) {
+      s.setAttribute("data-n", i + 1);
+      s.setAttribute("data-total", slides.length);
+      if (!s.hasAttribute("data-handle")) s.setAttribute("data-handle", HANDLE);
+    });
+    var n = parseInt(new URLSearchParams(location.search).get("slide"), 10);
+    if (n >= 1 && n <= slides.length) {
+      document.body.classList.add("single");
+      slides[n - 1].classList.add("on");
+    }
+  })();
+</script>
+</body>
+</html>

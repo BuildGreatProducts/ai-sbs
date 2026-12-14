@@ -1,11 +1,11 @@
 ---
 name: go-to-market
 description: >-
-  Step 9. Turns a live product into a go-to-market action list the member ticks off, in three
+  Step 10. Turns a live product into a go-to-market action list the member ticks off, in three
   re-runnable stages: Strategy (three ranked channels from live research into named communities
   and competitors' distribution, one the shape's native store or directory, each with first-30-day
   actions), Experiments (three at a time, with a results tracker) and Scale and automate (proven
-  winners only). Writes docs/9-GO-TO-MARKET.md, opening at whichever stage is next. Use when: "how
+  winners only). Writes docs/10-GO-TO-MARKET.md, opening at whichever stage is next. Use when: "how
   do I get customers", "what should I test next", "scale what's working". Not for getting the
   product live — use go-live; not for a teardown of the product — use product-audit.
 ---
@@ -26,10 +26,11 @@ Take the voice of an operator who's launched a lot of small products:
 
 - `docs/2-OFFER.md` — `## Summary`; the customer and where they hang out (the spine of the plan); the offer's pain and proof (the competitors to tear down); `## Product` → `Shape: <slug>`; pricing (what a channel can afford to cost). Missing → run `product-offer` first; a channel plan on a fuzzy offer finds the wrong people.
 - `docs/8-GO-LIVE.md` — what's live and where: its `Live at:` line is the link, listing or booking page every action points at. An existing product whose `docs/0-PATH.md` ticks go live as Done is already live: ask for the link. Otherwise, missing or not `Done` → say the product isn't live yet and recommend `go-live` first. If the member wants to plan anyway, write Strategy and mark the actions that need a live link "after go-live".
+- `docs/9-CONTENT-FACTORY.md`, when it exists — the long-form format, the platforms and the scoreboard: what is already being published and what has pulled clicks or signups. A content channel in this plan is run by `content-factory`; here it gets its place in the ranking, its Working = number and its experiments, not a second posting schedule.
 - Optional: the magic moment in `docs/5-FLOWS.md` (where links should land); the tone of voice in `docs/3-BRAND.md` (for drafts); `docs/audit/REPORT.md` (its conversion and retention findings are experiment candidates).
 - [../product-offer/references/shapes.md](../product-offer/references/shapes.md) — the shape's Native channels column and its Go to market note.
 - Real customer signal: ask about any replies, signups, sales or past clients so far, and where each came from. The richest distribution evidence there is.
-- `docs/9-GO-TO-MARKET.md` if it exists — the re-run. Read it in full before anything else.
+- `docs/10-GO-TO-MARKET.md` if it exists — the re-run. Read it in full before anything else.
 
 ## Workflow
 
@@ -123,7 +124,7 @@ Order the automations Now / Next / Later, quick wins first, one process at a tim
 
 **Done when:** every winner has all five, and the automations are ordered.
 
-## Write docs/9-GO-TO-MARKET.md
+## Write docs/10-GO-TO-MARKET.md
 
 Write only the stage in hand; later stages append below without resetting `Status`. Keep the member's own edits and ticks. `Updated` changes on every run.
 
@@ -209,5 +210,7 @@ Why: <one sentence, with the evidence>
 ## Next
 
 This is the last step, and a loop. Tell the member the first action for this week and their review day, and to come back to `go-to-market` on that day with the numbers: it will log them and open the next stage.
+
+If content is one of the three channels and `docs/9-CONTENT-FACTORY.md` doesn't exist yet, recommend `content-factory` to set up the weekly rhythm behind it.
 
 Recommend `product-audit` once real people are using the product and before each growth push — its findings become experiments here, and fixes that need code go to `build-plan`.

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 — 2026-12-14
+
+A tenth step: the content factory.
+
+- **Content factory is step 9**, before go to market. It sets up one long piece a week (a video or an article), picks two or three platforms from where the customer is, keeps an idea backlog drawn from the offer, the brand and the results, and turns each long piece into short videos, posts, a carousel in the brand and an email. Nothing is scheduled or posted without the member's yes. It writes `docs/9-CONTENT-FACTORY.md` and a folder a week in `docs/content/`, and can start any time after the brand step.
+- **Go to market is step 10.** Its document is now `docs/10-GO-TO-MARKET.md`; `start` renames an existing `docs/9-GO-TO-MARKET.md`, and the status script reads either name. A content channel in a go-to-market plan is run by the content factory.
+- **A carousel renderer.** `scripts/carousel.py` turns the slide page in `skills/content-factory/assets/` into 1080×1350 images and a PDF, using a Chromium-family browser already on the member's machine.
+- **A weekly nudge.** Once the content factory is set up, the session greeting says when this week's content hasn't been started.
+- Platform facts (sizes, limits, what each platform marks down) are dated December 2026 in `references/platforms.md`, and the step confirms them live before relying on them.
+- Path finder scores the content factory and puts it on every path; `upgrade` marks it **Do** for folders coming from ProductOS 2.0.
+
 ## 1.0.0 — 2026-12-14
 
 The first release of the AI Solo Business System. It is ProductOS 3.0 under a new name: a ground-up simplification of ProductOS 2.0, aimed at people turning a skill into a solo AI business.

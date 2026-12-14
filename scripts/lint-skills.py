@@ -164,7 +164,7 @@ def check_text():
     known = set(skill_names())
     link_targets = set()
     looks_like_skill = re.compile(
-        r"`((?:idea|product|brand|design|prototype|build|security|go|path|start)[a-z-]*)`")
+        r"`((?:idea|product|brand|design|prototype|build|content|security|go|path|start)[a-z-]*)`")
     for path in checked_files():
         text = open(path, encoding="utf-8").read()
         here = os.path.dirname(path)

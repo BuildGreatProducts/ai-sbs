@@ -63,4 +63,4 @@ Before searching the market, check what this harness can already do — it's fre
 
 ## What to bring back
 
-For each tool in the member's doc: the name and link, what it does for this step, the price or free tier as checked on its own page with the date, and the manual fallback. Put the pages in `docs/9-GO-TO-MARKET.md` → Sources. No web search available: say so, name the category and the manual way to do the job, and mark any tool the member suggests **[member, unverified]**.
+For each tool in the member's doc: the name and link, what it does for this step, the price or free tier as checked on its own page with the date, and the manual fallback. Put the pages in `docs/10-GO-TO-MARKET.md` → Sources. No web search available: say so, name the category and the manual way to do the job, and mark any tool the member suggests **[member, unverified]**.

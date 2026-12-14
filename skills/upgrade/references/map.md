@@ -16,7 +16,7 @@ Where every ProductOS 2.0 document and section goes in the AI Solo Business Syst
 - [Build documents → 6-BUILD-PLAN.md](#build-documents--6-build-planmd)
 - [SECURITY-AUDIT.md → 7-SECURITY-AUDIT.md](#security-auditmd--7-security-auditmd)
 - [DEPLOY.md → 8-GO-LIVE.md](#deploymd--8-go-livemd)
-- [Growth documents → 9-GO-TO-MARKET.md](#growth-documents--9-go-to-marketmd)
+- [Growth documents → 10-GO-TO-MARKET.md](#growth-documents--10-go-to-marketmd)
 - [Archive only](#archive-only)
 
 ## At a glance
@@ -31,7 +31,8 @@ Where every ProductOS 2.0 document and section goes in the AI Solo Business Syst
 | `PRD.md`, `ROADMAP.md`, `MIGRATION.md`, `REFACTOR.md` | none written | Path line Done or Do (below) |
 | `SECURITY-AUDIT.md` | `7-SECURITY-AUDIT.md` | Done; Extracted (a re-run) when the verdict can't be mapped or the audit no longer covers the code |
 | `DEPLOY.md` | `8-GO-LIVE.md` | Done if live (smoke test passed); else Extracted |
-| `GO-TO-MARKET.md`, `GROWTH-EXPERIMENTS.md`, `GROWTH-TRACKER.md`, `SCALE.md` | `9-GO-TO-MARKET.md` | Done if a strategy existed and the product is live; else Extracted |
+| `GO-TO-MARKET.md`, `GROWTH-EXPERIMENTS.md`, `GROWTH-TRACKER.md`, `SCALE.md` | `10-GO-TO-MARKET.md` | Done if a strategy existed and the product is live; else Extracted |
+| Nothing in 2.0 | `9-CONTENT-FACTORY.md` | Not written; path line **Do** |
 | `EVALS.md` | stays in `docs/` | — |
 | Everything else | `docs/archive/2.0/` only | — |
 
@@ -109,7 +110,7 @@ Live means ← the shape's bar · Live at ← the deployed link, listing or book
 
 **Live** means what `go-live` means: the smoke test as a real customer passed against the shape's bar. A working link without a passed smoke test, or payments still in test mode, isn't live. **Done** when live; otherwise **Extracted**, and `go-live` picks up from the first step that doesn't hold.
 
-## Growth documents → 9-GO-TO-MARKET.md
+## Growth documents → 10-GO-TO-MARKET.md
 
 | New section | From 2.0 |
 |---|---|

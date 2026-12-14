@@ -2,7 +2,7 @@
 name: path-finder
 description: >-
   For a product that already exists — code, a prototype, an AI-generated app, a live service or
-  store listing. Scores it against the nine steps with evidence, marks each step Do, Fast-track or
+  store listing. Scores it against the ten steps with evidence, marks each step Do, Fast-track or
   Done, writes extracted drafts where the product already answers a step, and writes the path to
   docs/0-PATH.md. Use when the member says "I already have a product", "audit my project", "where
   do I start with my existing app", or after start on an existing project. Not for a new idea —
@@ -11,7 +11,7 @@ description: >-
 
 # Path finder
 
-Most members with an existing product don't need all nine steps from scratch — they need the two or three that are weakest, in the right order. This skill reads everything that exists, scores it step by step with evidence, and writes the path: which steps to do in full, which to fast-track from what's already there, and which are done. From then on, `start` follows the path.
+Most members with an existing product don't need all ten steps from scratch — they need the two or three that are weakest, in the right order. This skill reads everything that exists, scores it step by step with evidence, and writes the path: which steps to do in full, which to fast-track from what's already there, and which are done. From then on, `start` follows the path.
 
 It never edits the product's code. The only files it writes are `docs/0-PATH.md` and, for fast-tracked steps, extracted drafts of that step's document.
 
@@ -57,7 +57,7 @@ Give each step a mark, with one line of why:
 - **Fast-track** — the product already answers it but nobody wrote it down, or it needs sharpening (score 1–2): write an extracted draft now (step 6), and the step's skill reviews it with the member instead of starting blank.
 - **Done** — good enough to build on (score 3, or 2 where the stage doesn't depend on it).
 
-Step 1 (idea) is Done for any existing product unless the member is pivoting. Step 6 (build plan) runs in existing-code mode whenever later steps change the product. Security (7) comes before go live (8). Go to market (9) is always on the path — only its timing varies.
+Step 1 (idea) is Done for any existing product unless the member is pivoting. Step 6 (build plan) runs in existing-code mode whenever later steps change the product. Security (7) comes before go live (8). Go to market (10) is always on the path — only its timing varies. The content factory (9) is on the path too, as **Do** unless the member already publishes a long piece most weeks: place it after go live for a product that isn't live, and alongside go to market's strategy for one that is.
 
 Where the product has screens the member can run, add **product audit** before the build plan, so the plan's phases fix what the teardown finds.
 
@@ -105,13 +105,13 @@ Shape: <slug> · Stage: <stage>
 <Files, URLs and listings the scores came from.>
 ```
 
-List the path in working order, not step order. Start each line with the step's number and name, exactly one of `1. Idea`, `2. Offer`, `3. Brand`, `4. Design system`, `5. Flows`, `6. Build plan`, `7. Security audit`, `8. Go live`, `9. Go to market`, or `Product audit`, so `start` can match it. Write **Done** steps as ticked `- [x]` lines — they have no document of their own, and later steps treat a ticked line as done. `start` ticks a line once that step's document reaches `Status: Done` (product audit: once `docs/audit/REPORT.md` exists), and runs the first unticked one.
+List the path in working order, not step order. Start each line with the step's number and name, exactly one of `1. Idea`, `2. Offer`, `3. Brand`, `4. Design system`, `5. Flows`, `6. Build plan`, `7. Security audit`, `8. Go live`, `9. Content factory`, `10. Go to market`, or `Product audit`, so `start` can match it. Write **Done** steps as ticked `- [x]` lines — they have no document of their own, and later steps treat a ticked line as done. `start` ticks a line once that step's document reaches `Status: Done` (product audit: once `docs/audit/REPORT.md` exists), and runs the first unticked one.
 
 ## Verify before delivering
 
 - [ ] Every score cites evidence; nothing scored from assumption.
 - [ ] The shape is a valid slug, confirmed with the member.
-- [ ] Security comes before go live; go to market is on the path.
+- [ ] Security comes before go live; the content factory and go to market are on the path.
 - [ ] Every Fast-track step with an extraction route has its `Extracted` draft.
 - [ ] The path's first step is something the member can start today.
 - [ ] No product code was changed.

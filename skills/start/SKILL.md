@@ -35,7 +35,9 @@ Tell the member what you did in one line: *"I've set up your product folder; eve
 
 Run `python3 <this skill's folder>/../../scripts/status.py --json --repo .` from the product folder. Without Python, read the `Status:` line at the top of each numbered document in `docs/` and the checkboxes in `docs/0-PATH.md`.
 
-If `docs/0-PATH.md` exists, tick every unticked line whose step document now says `Status: Done` (product audit: once `docs/audit/REPORT.md` exists; build plan: only once every box under `## Build phases` is ticked), so the path stays true.
+If the status shows a document under an old name (`rename`: go to market's document was `docs/9-GO-TO-MARKET.md` before the content factory became step 9), rename it to the new name — with `git mv` when the folder has version history — and say so in one line.
+
+If `docs/0-PATH.md` exists, tick every unticked line whose step document now says `Status: Done` (product audit: once `docs/audit/REPORT.md` exists; build plan: only once every box under `## Build phases` is ticked), so the path stays true. A path with no content factory line was written before that step existed: add `- [ ] 9. Content factory — **Do** — a weekly content rhythm for the product` just before its go to market line, renumber that line to `10.`, and tell the member in one line.
 
 **Done when:** you know the next step.
 
@@ -50,8 +52,8 @@ The first match wins:
 | `docs/0-PATH.md` exists | The first unticked line on the path |
 | A step document says `Draft` or `Extracted` | That step — carry on or review it |
 | `docs/6-BUILD-PLAN.md` says `Done` but boxes under `## Build phases` are unticked | Keep building: the next unticked box, working as the root guidelines say |
-| Otherwise | The first step whose document doesn't exist yet, in order 1–9 (step 1 counts as done once `docs/2-OFFER.md` exists — the member came with an idea) |
-| All nine are `Done` | `go-to-market` again (its next stage or a fresh round of experiments), and offer a `product-audit` of what's live |
+| Otherwise | The first step whose document doesn't exist yet, in order 1–10 (step 1 counts as done once `docs/2-OFFER.md` exists — the member came with an idea) |
+| All ten are `Done` | `content-factory` if the status says this week's content isn't started, otherwise `go-to-market` again (its next stage or a fresh round of experiments); offer a `product-audit` of what's live |
 
 **The one question**, asked as a three-way choice. Look before you ask: code beyond `docs/`, a platform export, a live URL in a README. If the folder points to an answer, put it first and say why.
 
@@ -66,8 +68,9 @@ The first match wins:
 
 Two or three lines, with no step numbers, file names or skill names unless they ask:
 
-- where they are — how many of the nine steps are done, or that they're following their product's path;
+- where they are — how many of the ten steps are done, or that they're following their product's path;
 - what the next step does for them, in one sentence (the status script's plain summary has the wording);
+- once the content factory is set up, whether this week's content is still to do (the status says so), as one line: it runs alongside whatever step is next;
 - that they can stop after any step, and "continue" picks up from there next time.
 
 > You've shaped your offer and set your brand. Next, we'll turn your chosen look into the colours, type and building blocks everything else is made from. Ready?

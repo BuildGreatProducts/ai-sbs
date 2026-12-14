@@ -66,6 +66,7 @@ Each: when it fits · how to start · **Working =** (a first-30-to-90-day bar to
 ### 1. Short-form content (TikTok, Reels, Shorts)
 - **Fits:** B2C and prosumer, $5–30/month, a problem you can show in one clip.
 - **Start:** search the niche hashtag, sort by most-liked, copy the top video's *format* (hook, beats, call to action) with your own demo. First 2–3 seconds lead with the customer's pain, not the product. One a day for two weeks before judging. Link to the feature, never the homepage.
+- **Run it with:** `content-factory` — it sets the weekly rhythm, makes the pieces and keeps the scoreboard this channel is judged from. This playbook decides whether the channel is one of the three, and what counts as working.
 - **Working =** one post past ~100K organic views and 50+ trial signups inside two weeks of daily posting.
 - **Fails when:** posting once and quitting; counting views that never reach a buy action.
 - *PuffCount (Steven Cravada, reports $40K/mo):* rebuilt a 3.7M-like "vape-in-water" format from #quitvaping around his app; 50M+ organic views before any ad spend.
@@ -73,6 +74,7 @@ Each: when it fits · how to start · **Working =** (a first-30-to-90-day bar to
 ### 2. Long-form content (YouTube tutorials, newsletters, podcasts, long posts)
 - **Fits:** prosumer and B2B, buyers who research before they buy, a member willing to teach.
 - **Start:** answer the question customers ask most — one search phrase per video, no long intro — or a weekly written story with a number in it, or a guest spot on a podcast the customer already hears.
+- **Run it with:** `content-factory` — it sets the weekly rhythm, makes the pieces and keeps the scoreboard this channel is judged from. This playbook decides whether the channel is one of the three, and what counts as working.
 - **Working =** one asset converting steadily for months, e.g. 3+ paying customers in 90 days from a few hundred views.
 - **Fails when:** expecting short-form speed; rambling — each asset answers one thing, fast.
 - *Bulk Mockup (Vikash, reports $12K/mo):* a 370-view how-to video drove $345 MRR from 3 customers. *AudioPen (Louis Pereira, reports $15K/mo):* built the audience building in public on X until strangers asked to pay.

@@ -79,5 +79,5 @@ Once a focus channel is set, look at the last 60–90 days only — tactics deca
 
 - Open the page; a search snippet is not a source. Subscriber counts on a sidebar are fine; activity is judged from the posts themselves.
 - Founder-reported revenue is a signal, not a fact: say "reports".
-- Put every page a named place, rule or competitor claim came from in `docs/9-GO-TO-MARKET.md` → Sources, with the date checked.
+- Put every page a named place, rule or competitor claim came from in `docs/10-GO-TO-MARKET.md` → Sources, with the date checked.
 - No web search available: say so, ask the member for the communities, creators and competitors they know, and mark those **[member, unverified]**.

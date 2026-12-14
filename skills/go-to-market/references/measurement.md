@@ -41,7 +41,7 @@ One of each layer. Tools here are examples of the kind, not a recommendation —
 | Payments | The Stripe, Lemon Squeezy, RevenueCat or store dashboard | Real revenue |
 | "How did you hear about us?" | One question at signup, checkout or the booking form | What tags miss: word of mouth, "saw you on TikTok then googled you" |
 | Store console (native channel) | The store's own analytics | Impressions → listing views → installs, ratings |
-| The tracker | The table in `docs/9-GO-TO-MARKET.md` | What worked and what was decided |
+| The tracker | The table in `docs/10-GO-TO-MARKET.md` | What worked and what was decided |
 
 Escalate beyond this only when volume earns it.
 

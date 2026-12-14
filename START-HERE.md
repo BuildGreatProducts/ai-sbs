@@ -1,6 +1,6 @@
 # Start here
 
-The AI Solo Business System turns your skill into a solo AI business in nine steps: a product you run on your own, with your AI agent doing the work of a team. Each step is a conversation with your AI agent, and each writes one document to the `docs/` folder in your product's folder.
+The AI Solo Business System turns your skill into a solo AI business in ten steps: a product you run on your own, with your AI agent doing the work of a team. Each step is a conversation with your AI agent, and each writes one document to the `docs/` folder in your product's folder.
 
 ## Set up (once, a few minutes)
 
@@ -8,7 +8,7 @@ The AI Solo Business System turns your skill into a solo AI business in nine ste
 2. **Install the system** as a plugin (see `README.md`), or copy this folder into your product folder as `ai-sbs/`.
 3. **Open your agent in your product folder and say "start".** It sets up the folder and asks where you'd like to begin.
 
-## The nine steps
+## The ten steps
 
 1. **Idea finder** — find the product hiding in your skills.
 2. **Product offer** — who it's for, what it promises, what form it takes, what it costs.
@@ -18,7 +18,8 @@ The AI Solo Business System turns your skill into a solo AI business in nine ste
 6. **Build plan** — the plan your coding agent builds from.
 7. **Security audit** — check the build before anyone else uses it.
 8. **Go live** — one step at a time, ending with a test as a real customer.
-9. **Go to market** — channels, then a list of actions, then experiments, then scale.
+9. **Content factory** — one long video or article a week, turned into short videos, posts and carousels.
+10. **Go to market** — channels, then a list of actions, then experiments, then scale.
 
 Already have a product? **Path finder** works out which of these steps you actually need, and in what order. **Product audit** reviews a working product screen by screen.
 

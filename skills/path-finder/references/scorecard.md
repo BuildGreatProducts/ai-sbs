@@ -16,7 +16,8 @@ Score each criterion **0–3** with cited evidence: **0** missing · **1** exist
 - [6. Build plan](#6-build-plan)
 - [7. Security audit](#7-security-audit)
 - [8. Go live](#8-go-live)
-- [9. Go to market](#9-go-to-market)
+- [9. Content factory](#9-content-factory)
+- [10. Go to market](#10-go-to-market)
 - [Stages](#stages)
 - [Leverage by stage](#leverage-by-stage)
 
@@ -70,7 +71,15 @@ Score each criterion **0–3** with cited evidence: **0** missing · **1** exist
 | --- | --- | --- |
 | Live and reliable | Live by the shape's "live means" bar, with error tracking | Not live, or live with no idea when it breaks |
 
-## 9. Go to market
+## 9. Content factory
+
+| Criterion | 3 looks like | 0 looks like |
+| --- | --- | --- |
+| Long-form rhythm | A long video or article most weeks for two months or more, on one home | Nothing published, or a burst that stopped |
+| Small pieces | Each long piece is cut into pieces written for the platforms the customer uses | The same link pasted everywhere, or nothing |
+| Feeds the product | Content links to the product with tagged links, and signups or sales are traced to it | No link back; no idea what content brings |
+
+## 10. Go to market
 
 | Criterion | 3 looks like | 0 looks like |
 | --- | --- | --- |
@@ -90,10 +99,10 @@ Score each criterion **0–3** with cited evidence: **0** missing · **1** exist
 
 ## Leverage by stage
 
-After the fixed rules (security before go live; go to market always on the path), order the path so the stage's weakest link comes first:
+After the fixed rules (security before go live; the content factory and go to market always on the path), order the path so the stage's weakest link comes first:
 
 - **Prototype** — get it live: offer (fast-track) → brand and front door if they score low → product audit → build plan (existing-code mode) → security audit → go live → go to market.
-- **Live, no users** — distribution: offer (fast-track) and go to market's strategy stage first, in parallel; then the front door and onboarding flows if they score low.
+- **Live, no users** — distribution: offer (fast-track) and go to market's strategy stage first, in parallel, with the content factory set up alongside; then the front door and onboarding flows if they score low.
 - **Users, no revenue** — money and activation: pricing (in the offer), product audit with conversion and retention in focus, a build plan for the paywall and onboarding fixes, then go to market's experiments.
 - **Revenue** — growth and robustness: go to market experiments on the best channel, the security audit if it's stale, product audit for conversion, then scale and automate.
 

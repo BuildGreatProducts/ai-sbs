@@ -35,7 +35,7 @@ Read every 2.0 document. For each, work out from [references/map.md](references/
 
 ### 2. Show the member
 
-One short table — each 2.0 document, where it goes now, and whether that step will be **Done** or **to review** — then two lines on what changes for them: nine numbered steps instead of four phases, one document per step, and "continue" works the same. Mention any retired parts they used (Ship in 7, Sell in 30, coach plans, evals) once, plainly.
+One short table — each 2.0 document, where it goes now, and whether that step will be **Done** or **to review** — then two lines on what changes for them: ten numbered steps instead of four phases, one document per step, and "continue" works the same. Mention any retired parts they used (Ship in 7, Sell in 30, coach plans, evals) once, plainly.
 
 Ask for a go. Write nothing before it.
 
@@ -62,9 +62,9 @@ Write each numbered document from the archive, following [references/map.md](ref
 
 ### 5. Write the path
 
-Write `docs/0-PATH.md` (no carried-over line — it's new) in `path-finder`'s format ([../path-finder/SKILL.md](../path-finder/SKILL.md) → *Write docs/0-PATH.md*), with `## Carried over from 2.0` in place of `## Scores`: one row per step, what it came from, and its status. For an upgrade the working order is the step order, 1–9, because the 2.0 work already followed it; use `path-finder`'s line format (`- [x] 2. Offer — **Done** — carried over from 2.0`):
+Write `docs/0-PATH.md` (no carried-over line — it's new) in `path-finder`'s format ([../path-finder/SKILL.md](../path-finder/SKILL.md) → *Write docs/0-PATH.md*), with `## Carried over from 2.0` in place of `## Scores`: one row per step, what it came from, and its status. For an upgrade the working order is the step order, 1–10, because the 2.0 work already followed it; use `path-finder`'s line format (`- [x] 2. Offer — **Done** — carried over from 2.0`):
 
-- Done steps ticked; Extracted steps as **Fast-track**; steps 2.0 never reached as **Do**.
+- Done steps ticked; Extracted steps as **Fast-track**; steps 2.0 never reached as **Do**. The content factory (9) is new since 2.0 and is always **Do**.
 - If the product has screens and the build plan is **Do**, add **Product audit** before it.
 - Step 1 is ticked Done when there was no idea audit — the product already exists.
 
@@ -83,7 +83,7 @@ Write `docs/0-PATH.md` (no carried-over line — it's new) in `path-finder`'s fo
 - [ ] Every 2.0 document is in `docs/archive/2.0/`, unchanged; nothing was deleted, and the member's own files in `docs/` didn't move.
 - [ ] Every numbered document written has `Status: Done` or `Extracted` and the carried-over line.
 - [ ] `2-OFFER.md` has `## Product` with a valid `Shape:` slug.
-- [ ] `0-PATH.md` covers steps 1–9 in path-finder's line format, Done lines ticked.
+- [ ] `0-PATH.md` covers steps 1–10 in path-finder's line format, Done lines ticked.
 - [ ] The root files carry one set of guidelines: this system's block, no leftover 2.0 guidelines.
 - [ ] No product code was changed; the old `productos/` copy was removed only with a yes.
 

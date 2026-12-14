@@ -4,7 +4,7 @@ How every skill and reference in the AI Solo Business System is written. For mai
 
 ## The system in one paragraph
 
-Nine steps, one skill each, numbered in order. Each step writes one document to the member's `docs/` folder, named for its step: `1-IDEA.md`, `2-OFFER.md`, `3-BRAND.md`, `4-DESIGN.md` (+ `4-DESIGN.html`), `5-FLOWS.md`, `6-BUILD-PLAN.md`, `7-SECURITY-AUDIT.md`, `8-GO-LIVE.md`, `9-GO-TO-MARKET.md`. Four skills sit outside the sequence: `start` (install and route), `path-finder` (existing products → `0-PATH.md`), `product-audit` (teardown → `docs/audit/`) and `upgrade` (a ProductOS 2.0 folder → the numbered documents). There are no phase folders, checklists, worksheets or routing files: **the skill is the step**.
+Ten steps, one skill each, numbered in order. Each step writes one document to the member's `docs/` folder, named for its step: `1-IDEA.md`, `2-OFFER.md`, `3-BRAND.md`, `4-DESIGN.md` (+ `4-DESIGN.html`), `5-FLOWS.md`, `6-BUILD-PLAN.md`, `7-SECURITY-AUDIT.md`, `8-GO-LIVE.md`, `9-CONTENT-FACTORY.md`, `10-GO-TO-MARKET.md`. Four skills sit outside the sequence: `start` (install and route), `path-finder` (existing products → `0-PATH.md`), `product-audit` (teardown → `docs/audit/`) and `upgrade` (a ProductOS 2.0 folder → the numbered documents). There are no phase folders, checklists, worksheets or routing files: **the skill is the step**.
 
 | # | Skill | Writes | Reads first |
 |---|---|---|---|
@@ -16,7 +16,8 @@ Nine steps, one skill each, numbered in order. Each step writes one document to 
 | 6 | `build-plan` | `docs/6-BUILD-PLAN.md` | `2`–`5`, and the codebase if one exists |
 | 7 | `security-audit` | `docs/7-SECURITY-AUDIT.md` | the codebase, `6-BUILD-PLAN.md` |
 | 8 | `go-live` | `docs/8-GO-LIVE.md` | `7-SECURITY-AUDIT.md`, the codebase |
-| 9 | `go-to-market` | `docs/9-GO-TO-MARKET.md` | `2-OFFER.md`, `8-GO-LIVE.md` |
+| 9 | `content-factory` | `docs/9-CONTENT-FACTORY.md`, `docs/content/` (ideas, a folder a week) | `2-OFFER.md`, `3-BRAND.md`, `4-DESIGN.md` |
+| 10 | `go-to-market` | `docs/10-GO-TO-MARKET.md` | `2-OFFER.md`, `8-GO-LIVE.md`, `9-CONTENT-FACTORY.md` if present |
 | – | `start` | root `CLAUDE.md` / `AGENTS.md` block | everything in `docs/` |
 | – | `path-finder` | `docs/0-PATH.md` (+ extracted drafts) | the existing product |
 | – | `product-audit` | `docs/audit/` + a canvas per flow | the running product, `2`–`5` |
