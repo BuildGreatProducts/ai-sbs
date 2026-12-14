@@ -27,10 +27,14 @@ It works for any shape of product — web, mobile or desktop app, browser extens
 ### Claude Code
 
 ```bash
-claude plugin install ./ai-sbs
+claude plugin install ai-sbs --marketplace BuildGreatProducts/ai-sbs
 ```
 
-Run it from your product folder, with this folder inside it or next to it.
+That installs it from GitHub. To install from a copy on your computer instead, point `--marketplace` at the folder:
+
+```bash
+claude plugin install ai-sbs --marketplace ./ai-sbs
+```
 
 ### Codex
 
