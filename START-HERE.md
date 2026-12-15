@@ -6,7 +6,11 @@ The AI Solo Business System turns your skill into a solo AI business in ten step
 
 1. **Make or open your product's folder.** Starting from scratch? An empty folder is all you need.
 2. **Install the system** as a plugin (see `README.md`), or copy this folder into your product folder as `ai-sbs/`.
-3. **Open your agent in your product folder and say "start".** It sets up the folder and asks where you'd like to begin.
+3. **Open your agent in your product folder and say "start".** It sets up the folder, builds your second brain with you, and asks where you'd like to begin.
+
+## Before the steps: your second brain
+
+Your agent asks about you — your background, skills, passions, what you've tried and what you've sold — and writes the answers as plain notes in a folder of their own, outside your product. Every step reads it first. You keep one chat open on that folder to add to it ("add this") and to ask it things. If you use Strata, your Strata brain is used as it is.
 
 ## The ten steps
 
@@ -30,4 +34,5 @@ Say **"continue"** at the start of any session. Your agent tells you where you a
 ## Where things live
 
 - **`docs/`** in your product folder — everything the system writes for you, numbered by step. It's yours.
+- **Your second brain** — a folder of its own (usually `Brain` in your home folder). It's about you, not one product, and it stays private.
 - **Your root `CLAUDE.md` / `AGENTS.md`** — a short guidelines block that keeps your coding agent faithful to your design, copy and build plan.

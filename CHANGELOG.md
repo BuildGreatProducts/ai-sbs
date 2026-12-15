@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 — 2026-12-15
+
+A step before the first: the second brain.
+
+- **Second brain is step 0.** Before the idea, the system interviews the member once (background, skills, passions and hobbies, life and limits, the idea, what they've tried, what they've sold, who they know) and writes the answers as plain notes in a folder of their own, outside the product. A one-page `context.md` is what every agent reads first, and `AGENTS.md` in the folder tells any agent how the brain works.
+- **One chat on the brain.** The step walks the member through opening a chat on that folder alone (Claude, ChatGPT, Cursor or a terminal agent) and teaches three habits: "add this", "file my inbox", and asking it questions.
+- **The steps read it and write back.** Idea finder, product offer, brand identity, content factory and go to market read the brain before they ask anything, and add a short summary of what was decided when they finish.
+- **Strata brains are used as they are.** The folder layout matches Strata's, so a brain made here opens in Strata unchanged, and a Strata brain is only pointed to.
+- **Offered, never required.** `start` runs it first for a new member and offers it once to a member already under way. `docs/0-BRAIN.md` holds only the pointer (status, folder, kind); a no is recorded as `Skipped`. The ten numbered steps and their documents are unchanged.
+- The status script reports the brain (`brain` in its JSON) and finds one in `~/Brain` that a new product doesn't point to yet.
+
 ## 1.1.1 — 2026-12-15
 
 Two fixes from running the content factory end to end.

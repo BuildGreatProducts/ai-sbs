@@ -32,6 +32,7 @@ Take the voice of an editor who has run a one-person content operation:
 - Not live yet is fine: this step can start any time after the brand step, building in public. Point links at a waiting list, or leave them out, and say so in the document.
 - Ask what exists already: any audience or list and its size, past content and what did best, and what the member has tried and dropped.
 - `docs/9-CONTENT-FACTORY.md` and `docs/content/` if they exist — the re-run. Read the document and the latest week's folder in full before anything else.
+- The second brain, when `docs/0-BRAIN.md` points to one — read it first, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) says: the member's own sentences, their story and the things they've tried and sold: the stories and proof the content is made from, and any audience they already have. No brain → carry on as written.
 
 ## Workflow
 
@@ -214,3 +215,5 @@ The status script reads the week folders' names to tell the member when this wee
 Tell the member their making day and what they'll need for it, and to say "this week's content" on that day. The factory is a loop: each run starts by reading last week's numbers.
 
 Once it's set up, the next step is `go-to-market`: it picks the channels for the first customers, and reads this document's scoreboard as evidence of what already pulls. The two run side by side from then on.
+
+If the member has a second brain, add this step's short summary note to it before moving on, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) sets out, and say so in one line.

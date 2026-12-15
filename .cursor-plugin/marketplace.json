@@ -5,7 +5,7 @@
     "email": "chris@telescope.design"
   },
   "metadata": {
-    "description": "AI Solo Business System — turn your skill into a solo AI business: a product you run on your own, with AI agents doing the work of a team. Ten steps, one skill each: find the idea, shape the offer, set the brand and design system, prototype the key flows on a canvas, plan the build, check security, go live, run a weekly content factory, and grow. Every step writes one numbered document to your docs/ folder."
+    "description": "AI Solo Business System — turn your skill into a solo AI business: a product you run on your own, with AI agents doing the work of a team. It starts with a second brain (a folder of notes about you that every agent reads), then ten steps, one skill each: find the idea, shape the offer, set the brand and design system, prototype the key flows on a canvas, plan the build, check security, go live, run a weekly content factory, and grow. Every step writes one numbered document to your docs/ folder."
   },
   "plugins": [
     {

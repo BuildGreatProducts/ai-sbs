@@ -27,6 +27,7 @@ Take the voice of a senior brand strategist and design director:
 - `docs/3-BRAND.md` and `docs/brand/references/` if they exist — a re-run. Carry the answers over, show what would change, and ask before overwriting a `Done` document.
 - `docs/3-BRAND.md` with `Status: Extracted` — `path-finder` pulled it from an existing product, or `upgrade` carried it over from ProductOS 2.0. **Review mode:** walk each part with the member and sharpen it; run the visual references and the three directions only if they want a new look — or when there's no design system yet (a 2.0 brand never had a canvas, and `design-system` needs a chosen direction). Set `Done` when reviewed.
 - [../product-offer/references/shapes.md](../product-offer/references/shapes.md) — the shape's row and its **Brand identity** note, which says full or lite. **Lite** shapes (an agent skill, MCP server or developer tool; a chat assistant, productized service or digital product runs the brand full) get: name, worldview and tone in full; the belief in one line; at least one reference; the three directions shown as a landing hero, listing tile, cover or client deliverable rather than an app screen. The brand card is still built.
+- The second brain, when `docs/0-BRAIN.md` points to one — read it first, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) says: the member's own sentences in `Voice/` (the raw material for the tone), what they admire in `Inspiration/`, and the story behind the business. No brain → carry on as written.
 
 ## Workflow
 
@@ -180,3 +181,5 @@ Use `Status: Draft` until the brand card passes.
 ## Next
 
 **Build the design system** — `design-system`. It opens the chosen direction on this canvas and reads `docs/3-BRAND.md` and the saved references, so the member doesn't have to bring anything new.
+
+If the member has a second brain, add this step's short summary note to it before moving on, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) sets out, and say so in one line.

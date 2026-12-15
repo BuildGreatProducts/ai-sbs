@@ -8,6 +8,9 @@
 Each step's document opens with a `Status:` line (Draft, Done or Extracted). A step is done when
 its document says Done. An existing product's path in docs/0-PATH.md, when present, sets the order.
 
+Step 0, the second brain, lives outside the product: docs/0-BRAIN.md only points to it (Status,
+Folder, Kind). It is offered first to a new member and never blocks one who is already under way.
+
 The content factory (step 9) runs weekly: once it is set up, a folder per ISO week in docs/content/
 (2027-W03) shows whether this week's content has been started.
 """
@@ -43,6 +46,10 @@ STEPS = [
 BY_SKILL = {s[1]: s for s in STEPS}
 # A document's name from before a step was renumbered: still read, and `start` renames it.
 OLD_NAMES = {"10-GO-TO-MARKET.md": "9-GO-TO-MARKET.md"}
+BRAIN_DOC = "0-BRAIN.md"
+BRAIN_DEFAULT = "~/Brain"
+FOLDER_RE = re.compile(r"^Folder:\s*`?(.+?)`?\s*$", re.M)
+KIND_RE = re.compile(r"^Kind:\s*(\w+)", re.M)
 WEEK_RE = re.compile(r"^(\d{4})-W(\d{2})$")
 STATUS_RE = re.compile(r"^Status:\s*(\w+)", re.M)
 
@@ -66,6 +73,36 @@ def doc_status(docs, name):
     head = text[fm.end() if fm else 0:][:2000]
     m = STATUS_RE.search(head)
     return m.group(1).capitalize() if m else "Draft"
+
+
+def brain_kind(folder):
+    """What kind of second brain a folder is: Strata's, one this system made, or None."""
+    if os.path.isfile(os.path.join(folder, ".strata", "brain.json")):
+        return "strata"
+    if all(os.path.isfile(os.path.join(folder, f)) for f in ("AGENTS.md", "context.md")):
+        return "folder"
+    return None
+
+
+def brain(docs):
+    """The member's second brain as docs/0-BRAIN.md records it.
+
+    `candidate` is a brain found in the usual place when this product doesn't point to one yet.
+    """
+    status = doc_status(docs, BRAIN_DOC)
+    folder = kind = candidate = None
+    if status:
+        text = open(os.path.join(docs, BRAIN_DOC), encoding="utf-8", errors="replace").read()
+        m, k = FOLDER_RE.search(text), KIND_RE.search(text)
+        folder = os.path.expanduser(m.group(1)) if m else None
+        kind = k.group(1).lower() if k else None
+    else:
+        default = os.path.expanduser(BRAIN_DEFAULT)
+        found = brain_kind(default)
+        if found:
+            candidate = {"folder": default, "kind": found}
+    return {"status": status or "Not set up", "folder": folder, "kind": kind,
+            "found": bool(folder and os.path.isdir(folder)), "candidate": candidate}
 
 
 def build_progress(docs):
@@ -173,12 +210,16 @@ def state(repo):
             if not done(s[1]):
                 nxt = s[1]
                 break
+    second = brain(docs)
     if is_legacy(docs, statuses):
-        return {"started": True, "mode": "legacy", "steps": [], "audit": "Not run",
-                "next": "upgrade", "building": None, "all_done": False, "rename": [], "content": None}
+        return {"started": True, "mode": "legacy", "steps": [], "audit": "Not run", "next": "upgrade",
+                "building": None, "all_done": False, "rename": [], "content": None, "brain": second}
     started = any(statuses.values()) or path is not None
+    if not started and second["status"] in ("Not set up", "Draft"):
+        nxt = "second-brain"  # step 0 comes first for a new member
     return {
         "started": started,
+        "brain": second,
         "mode": mode,
         "steps": [{"step": s[0], "skill": s[1], "doc": f"docs/{doc_file(docs, s[2]) or s[2]}", "name": s[3],
                    "status": statuses[s[1]] or "Not started"} for s in STEPS],
@@ -198,10 +239,22 @@ def summary(st):
     if st["mode"] == "legacy":
         return ("This folder holds your ProductOS 2.0 work. Say \"continue\" and your agent will carry it "
                 "into the AI Solo Business System's ten steps — nothing is lost, and you pick up where you were.")
+    second = st.get("brain") or {}
+    choice = "find an idea, start from an idea you have, or start from something you've already built"
     if not st["started"]:
-        return ("Nothing started yet. Say \"continue\" and your agent will ask one question — "
-                "find an idea, start from an idea you have, or start from something you've already built — "
-                "and take you from there.")
+        if second.get("status") == "Draft":
+            return ("Your second brain is part-way set up. Say \"continue\" to finish it; "
+                    f"then your agent will ask where you want to begin: {choice}.")
+        if second.get("status") == "Not set up":
+            first = ("connect the second brain it found on this computer" if second.get("candidate") else
+                     "set up your second brain: one folder that holds who you are and what you know, "
+                     "for every agent to read (about 20 minutes)")
+            return (f"Nothing started yet. Say \"continue\" and your agent will first {first}. "
+                    f"Then it asks where you want to begin: {choice}.")
+        opening = "Your second brain is set up, and no step is started yet." if second.get("status") == "Done" \
+            else "Nothing started yet."
+        return (f"{opening} Say \"continue\" and your agent will ask one question — "
+                f"{choice} — and take you from there.")
     done = st["done"]
     line = f"{len(done)} of {len(STEPS)} steps done" + (f" (last: {done[-1]})" if done else "")
     if st["mode"] == "path":
@@ -210,6 +263,11 @@ def summary(st):
     weekly = ""
     if content and not content["started"]:
         weekly = " This week's content isn't started yet: say \"this week's content\" to run it."
+    # Offered, never required: `start` asks once and records a no as Skipped.
+    if second.get("status") == "Not set up":
+        weekly += " You don't have a second brain yet: say \"set up my second brain\" to make one."
+    elif second.get("status") == "Draft":
+        weekly += " Your second brain is part-way set up: say \"set up my second brain\" to finish it."
     if st["all_done"]:
         return (line + ". Every step is done — say \"continue\" to run your next round of growth "
                 "actions, or ask for a product audit of what's live." + weekly)
@@ -232,7 +290,7 @@ def summary(st):
 
 def is_member_project(repo):
     docs = os.path.join(repo, "docs")
-    if os.path.isfile(os.path.join(docs, "0-PATH.md")):
+    if any(os.path.isfile(os.path.join(docs, f)) for f in ("0-PATH.md", BRAIN_DOC)):
         return True
     if any(os.path.isfile(os.path.join(docs, f)) for f in LEGACY_DOCS):
         return True

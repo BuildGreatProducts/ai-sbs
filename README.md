@@ -8,6 +8,7 @@ You already have something people pay for, or would: a profession, a service you
 
 | # | Step | What you get | Document |
 |---|---|---|---|
+| 0 | **Second brain** | One folder that holds who you are, what you know and what you've tried and sold, for any AI agent to read | Its own folder, outside your product |
 | 1 | **Idea finder** | The one product idea hiding in your skills, with evidence that people pay | `docs/1-IDEA.md` |
 | 2 | **Product offer** | Who it's for, what it promises, what form it takes, what it costs — in one document | `docs/2-OFFER.md` |
 | 3 | **Brand identity** | A name, a voice and a visual direction, explored side by side on a canvas from references you love | `docs/3-BRAND.md` + canvas |
@@ -18,6 +19,8 @@ You already have something people pay for, or would: a profession, a service you
 | 8 | **Go live** | Your product live, walked through one step at a time, ending with a test as a real customer | `docs/8-GO-LIVE.md` |
 | 9 | **Content factory** | One long video or article a week, turned into short videos, posts and carousels for the platforms your customers use | `docs/9-CONTENT-FACTORY.md` + `docs/content/` |
 | 10 | **Go to market** | Your channels and a list of actions for the first customers, then experiments, then scale | `docs/10-GO-TO-MARKET.md` |
+
+It starts before the idea, with your **second brain**: your agent interviews you once, writes what it learns into a folder of plain notes, and shows you how to keep one chat open on that folder so you can add to it and ask it things. Every step after reads it first, so you aren't asked the same things twice. Already use Strata? The system reads your Strata brain as it is.
 
 Already built something? **Path finder** scores it against the ten steps and writes the path for your product (`docs/0-PATH.md`): which steps to do, which to fast-track from what already exists, and which are done. **Product audit** tears down a working product screen by screen for UX, conversion, retention and product problems, with each flow laid out on a canvas (`docs/audit/`).
 
@@ -63,7 +66,7 @@ Coming from ProductOS 3.0 instead? This is the same system under its new name, s
 
 ## Get started
 
-Open your agent in your product folder — an empty folder is fine — and say **"start"**. It sets up your folder (adding a short guidelines block to `CLAUDE.md` / `AGENTS.md`, never overwriting what's there) and asks one question:
+Open your agent in your product folder — an empty folder is fine — and say **"start"**. It sets up your folder (adding a short guidelines block to `CLAUDE.md` / `AGENTS.md`, never overwriting what's there) sets up your second brain if you don't have one (about 20 minutes, and you can say no), then asks one question:
 
 1. **Find an idea** — you have a skill but no product idea yet.
 2. **Start from an idea you have.**
@@ -73,13 +76,13 @@ From then on, say **"continue"** in any session. It tells you where you are and 
 
 ## How it's organized
 
-- **`skills/`** — the fourteen skills: the ten steps, plus `start`, `path-finder`, `product-audit` and `upgrade`. Each folder holds a `SKILL.md` and the `references/` it loads only when it needs them — worked examples, failure patterns, checklists and research guides.
+- **`skills/`** — the fifteen skills: `second-brain` (step 0), the ten steps, plus `start`, `path-finder`, `product-audit` and `upgrade`. Each folder holds a `SKILL.md` and the `references/` it loads only when it needs them — worked examples, failure patterns, checklists and research guides.
 - **`setup/`** — the guidelines `start` wires into your product folder's root `CLAUDE.md` / `AGENTS.md`, so your coding agent follows your design system, copy rules and build plan.
 - **`scripts/status.py`** — where you are, in plain English (`python3 scripts/status.py --repo <your product folder>`). `scripts/carousel.py` renders a content-factory carousel to images and a PDF. `scripts/lint-skills.py` is the maintainer's check of every skill and reference.
 - **`hooks/`** — the session-start greeting.
 - **`AUTHORING.md`** — how the skills and references are written, for maintainers.
 
-Everything the system writes for you lives in your product folder's `docs/`. It's yours — share it, commit it, point anyone new at it.
+Everything the system writes about your product lives in your product folder's `docs/`. It's yours — share it, commit it, point anyone new at it. Your second brain is the one thing kept apart: it's about you, so it lives in its own folder and stays private.
 
 ## Requirements
 
@@ -89,4 +92,4 @@ Everything the system writes for you lives in your product folder's `docs/`. It'
 
 ## Version
 
-**1.1.1** — see `CHANGELOG.md`. Licensed for individual commercial use — see `LICENSE.md`.
+**1.2.0** — see `CHANGELOG.md`. Licensed for individual commercial use — see `LICENSE.md`.

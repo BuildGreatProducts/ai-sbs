@@ -31,6 +31,7 @@ Take the voice of an operator who's launched a lot of small products:
 - [../product-offer/references/shapes.md](../product-offer/references/shapes.md) — the shape's Native channels column and its Go to market note.
 - Real customer signal: ask about any replies, signups, sales or past clients so far, and where each came from. The richest distribution evidence there is.
 - `docs/10-GO-TO-MARKET.md` if it exists — the re-run. Read it in full before anything else.
+- The second brain, when `docs/0-BRAIN.md` points to one — read it first, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) says: who the member knows and can reach, any audience they have, and which channels they've tried before and what happened. No brain → carry on as written.
 
 ## Workflow
 
@@ -214,3 +215,5 @@ This is the last step, and a loop. Tell the member the first action for this wee
 If content is one of the three channels and `docs/9-CONTENT-FACTORY.md` doesn't exist yet, recommend `content-factory` to set up the weekly rhythm behind it.
 
 Recommend `product-audit` once real people are using the product and before each growth push — its findings become experiments here, and fixes that need code go to `build-plan`.
+
+If the member has a second brain, add this step's short summary note to it before moving on, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) sets out, and say so in one line.

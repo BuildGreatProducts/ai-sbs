@@ -25,6 +25,7 @@ Take the voice of a sharp advisor doing diligence — reading the calendar and t
 
 - `docs/1-IDEA.md` if it exists — a re-run. Read it, carry its answers over rather than asking again, and show what would change before overwriting.
 - The member: their skill, how they use it today, and anything that exists (a website, a service menu, a community they run). Nothing is required.
+- The second brain, when `docs/0-BRAIN.md` points to one — read it first, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) says: the member's background, skills, passions, what they've tried and sold, and who they know. It covers much of the intake and the inventory: say what you read, have the member confirm it, and ask only for what it lacks (usually the real numbers). No brain → carry on as written.
 
 ## Workflow
 
@@ -32,7 +33,7 @@ The session takes 45–60 minutes. The member's only job is to answer questions 
 
 ### 1. Intake
 
-Open with one question: **"What's the skill you're bringing — something you sell or do for work, something you practise for love, or both?"** Then ask that lens's five questions, one at a time.
+Open with one question: **"What's the skill you're bringing — something you sell or do for work, something you practise for love, or both?"** Then ask that lens's five questions, one at a time. With a second brain, answer what you can from it first: tell the member what you read, skip the questions it settles (often the opening one too), and ask the rest.
 
 **A skill you sell or work in:**
 
@@ -151,3 +152,5 @@ Use `Status: Draft` if the member wants to sleep on it.
 **Shape the offer** — `product-offer`. It opens with the idea and the customer already answered from this document: the idea sentence, and the member (for yourself first) or the named client or community segment (for others).
 
 If the route suggests one, name a validation tactic from [references/validation-cheat-sheet.md](references/validation-cheat-sheet.md) to try once the offer exists (for yourself first → be your own customer; a productized service → concierge MVP; a community insider → the insider-network tactics). Don't run it yet.
+
+If the member has a second brain, add this step's short summary note to it before moving on, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) sets out, and say so in one line.

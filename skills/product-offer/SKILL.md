@@ -29,6 +29,7 @@ Take the voice of a strategic advisor who has launched and sold software busines
 - `docs/1-IDEA.md` if it exists — the idea sentence, the route (for yourself first, or for the people around you) and the pay evidence. Carry them over; don't ask again.
 - No idea doc: ask two questions — *what's the product, in a sentence or two?* and *who do you think it's for today?* A rough guess is fine. If there's no idea at all, run `idea-finder` first.
 - `docs/2-OFFER.md` if it exists. `Status: Extracted` (from `path-finder`) means review mode: walk each section as a quick confirm-and-critique of the draft rather than drafting from blank, and run the full review in step 6. `Status: Done` means a re-run: show what would change before overwriting.
+- The second brain, when `docs/0-BRAIN.md` points to one — read it first, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) says: the member's account of the idea and the customer in their own words, what they've already sold and at what price (pay evidence and proof), and who they can reach. No brain → carry on as written.
 
 ## Workflow
 
@@ -168,3 +169,5 @@ The `Shape:` line is exactly `Shape: ` followed by one slug from the shapes tabl
 **Brand identity** — `brand-identity`. It reads this document for who the brand speaks to and what it promises. How much of each later step applies depends on the shape: its note in the shapes reference says whether brand identity and the design system run full or lite.
 
 Before then, suggest the member puts the price line in front of 3–5 real potential customers this week — a DM with a price beats any benchmark — and re-runs the review with what they hear.
+
+If the member has a second brain, add this step's short summary note to it before moving on, as [../second-brain/references/using-the-brain.md](../second-brain/references/using-the-brain.md) sets out, and say so in one line.

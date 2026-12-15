@@ -4,11 +4,12 @@ How every skill and reference in the AI Solo Business System is written. For mai
 
 ## The system in one paragraph
 
-Ten steps, one skill each, numbered in order. Each step writes one document to the member's `docs/` folder, named for its step: `1-IDEA.md`, `2-OFFER.md`, `3-BRAND.md`, `4-DESIGN.md` (+ `4-DESIGN.html`), `5-FLOWS.md`, `6-BUILD-PLAN.md`, `7-SECURITY-AUDIT.md`, `8-GO-LIVE.md`, `9-CONTENT-FACTORY.md`, `10-GO-TO-MARKET.md`. Four skills sit outside the sequence: `start` (install and route), `path-finder` (existing products → `0-PATH.md`), `product-audit` (teardown → `docs/audit/`) and `upgrade` (a ProductOS 2.0 folder → the numbered documents). There are no phase folders, checklists, worksheets or routing files: **the skill is the step**.
+Ten steps, one skill each, numbered in order. Each step writes one document to the member's `docs/` folder, named for its step: `1-IDEA.md`, `2-OFFER.md`, `3-BRAND.md`, `4-DESIGN.md` (+ `4-DESIGN.html`), `5-FLOWS.md`, `6-BUILD-PLAN.md`, `7-SECURITY-AUDIT.md`, `8-GO-LIVE.md`, `9-CONTENT-FACTORY.md`, `10-GO-TO-MARKET.md`. One skill comes before the sequence: `second-brain` (step 0) builds the member's second brain, a folder of notes about the member that lives outside the product, and leaves only a pointer in `docs/0-BRAIN.md`; the steps read it as [skills/second-brain/references/using-the-brain.md](skills/second-brain/references/using-the-brain.md) says. Four skills sit outside the sequence: `start` (install and route), `path-finder` (existing products → `0-PATH.md`), `product-audit` (teardown → `docs/audit/`) and `upgrade` (a ProductOS 2.0 folder → the numbered documents). There are no phase folders, checklists, worksheets or routing files: **the skill is the step**.
 
 | # | Skill | Writes | Reads first |
 |---|---|---|---|
-| 1 | `idea-finder` | `docs/1-IDEA.md` | — |
+| 0 | `second-brain` | the brain folder (outside the product), `docs/0-BRAIN.md` (a pointer) | — |
+| 1 | `idea-finder` | `docs/1-IDEA.md` | the second brain if present |
 | 2 | `product-offer` | `docs/2-OFFER.md` | `1-IDEA.md` if present |
 | 3 | `brand-identity` | `docs/3-BRAND.md`, `docs/brand/references/`, canvas | `2-OFFER.md` |
 | 4 | `design-system` | `docs/4-DESIGN.md`, `docs/4-DESIGN.html` | `3-BRAND.md` + its canvas |
