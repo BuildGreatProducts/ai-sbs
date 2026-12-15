@@ -131,6 +131,8 @@ Link: <tagged link, or none>
 
 `Status` is one of `Draft`, `Approved`, `Scheduled`, `Posted`, `Dropped`. Set `Approved` only on the member's yes for that piece.
 
+The article and the email are long and have headings of their own, so each goes in its own file in the week's folder (`article.md`, `email.md`). Give each a block in `pieces.md` with its platform, day and status, and the file's name in place of the text.
+
 ## How it goes wrong
 
 - **The same text everywhere.** Reads as lazy to people and as duplicate to platforms. Reword each time.

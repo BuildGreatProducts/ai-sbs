@@ -97,7 +97,7 @@ Refresh the backlog from its sources ([references/ideas.md](references/ideas.md)
 
 ### 9. Weekly: make the long piece
 
-Create this week's folder, `docs/content/<YYYY>-W<NN>/` (ISO week, e.g. `2027-W03`), and follow [references/long-form.md](references/long-form.md).
+Create this week's folder, `docs/content/<YYYY>-W<NN>/` (ISO week, e.g. `2027-W03`; the status script's `content.this_week` gives the name), and follow [references/long-form.md](references/long-form.md).
 
 - **Video:** titles and thumbnail first, then the opening, the payoff ladder, the sections and the description with chapters. The member records from the outline; they talk it, they don't read it.
 - **Written:** interview the member (five questions at most, or ask for a voice note or rough notes), then draft the article from their answers in their voice, with the headline, question-style headings and the answer near the top. The member edits it; it publishes under their name only when it sounds like them.
@@ -115,7 +115,7 @@ Follow [references/repurposing.md](references/repurposing.md). Mine the long pie
 - **A carousel** — written slide by slide and rendered in the brand's colours and type ([references/production.md](references/production.md) → Carousels).
 - **The other long form** — an email to the list, and the article from a video's transcript or the video outline from an article.
 
-Write every piece, paste-ready, into `pieces.md` in the week's folder. Hold each to the test: would it make sense to someone who never sees the long piece?
+Write every piece, paste-ready, into `pieces.md` in the week's folder; the article and the email each get their own file beside it (`article.md`, `email.md`), listed in `pieces.md` like any other piece. Hold each to the test: would it make sense to someone who never sees the long piece?
 
 **Done when:** every piece at this week's size is written, rendered or cut, and listed in `pieces.md`.
 
@@ -193,6 +193,7 @@ Alongside it, in `docs/content/`:
 - `ideas.md` — the backlog, in the shape [references/ideas.md](references/ideas.md) gives.
 - `<YYYY>-W<NN>/long.md` — the week's outline or article, with the published link at the top.
 - `<YYYY>-W<NN>/pieces.md` — every small piece: platform, day, status (`Draft`, `Approved`, `Scheduled`, `Posted`, `Dropped`) and the text or the cut.
+- `<YYYY>-W<NN>/article.md`, `email.md` — the long written pieces, each in its own file.
 - `<YYYY>-W<NN>/carousel/` — the slides and the rendered images.
 
 The status script reads the week folders' names to tell the member when this week's content hasn't started, so keep them in exactly that form.

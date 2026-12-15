@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-12-15
+
+Two fixes from running the content factory end to end.
+
+- **The article and the email get their own files.** They were written inside `pieces.md`, where their headings ran into the piece headings. They now go in `article.md` and `email.md` in the week's folder, each listed in `pieces.md` like any other piece.
+- **The week's folder name comes from the status script** (`content.this_week`), so the agent doesn't work out the week number itself.
+
 ## 1.1.0 — 2026-12-14
 
 A tenth step: the content factory.

@@ -89,4 +89,4 @@ Everything the system writes for you lives in your product folder's `docs/`. It'
 
 ## Version
 
-**1.1.0** — see `CHANGELOG.md`. Licensed for individual commercial use — see `LICENSE.md`.
+**1.1.1** — see `CHANGELOG.md`. Licensed for individual commercial use — see `LICENSE.md`.
